@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONY GRAPH — Acoustic Architecture | Official Flagship</title>
+  <meta name="description" content="Sony Graph wireless headphones. Scroll-driven 3D acoustic showcase, 5 studio finishes, 3 price tiers (₹2,999 / ₹4,999 / ₹7,999), and direct booking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,700&family=Libre+Bodoni:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-mark shiny-text">SG</div>
+      <span class="nav-brand-text shiny-text">SONY GRAPH</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="about.html" class="nav-link">About Product</a>
+      <a href="service.html" class="nav-link">Service &amp; Cart</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="service.html#cartSection" class="cart-pill" aria-label="View Cart">
+        <span>Cart</span>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="shiny-text">Home</a>
+    <a href="about.html" class="shiny-text">About Product</a>
+    <a href="service.html" class="shiny-text">Service &amp; Cart</a>
+  </div>
+
+  <!-- HERO: Scroll-Driven 3D Video Animation -->
+  <section class="hero-scroll-track" id="heroScrollTrack" aria-label="Sony Graph 3D Scroll Experience">
+    <div class="hero-sticky-stage">
+      <video
+        id="heroVideo"
+        class="hero-video"
+        src="assets/hero-3d.mp4"
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-hud">
+        <div class="hero-top-copy" id="heroTopCopy">
+          <span class="eyebrow">Signature Series · 2026</span>
+          <h1 class="hero-title shiny-text">SONY GRAPH</h1>
+          <p class="hero-subtitle">
+            Sculpted in acoustic polymer &amp; brushed aluminum. Scroll down to animate the 3D chassis in real time.
+          </p>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <a href="#showcase" class="hero-scroll-indicator">
+            <div class="scroll-wheel"></div>
+            <div>
+              <div style="font-weight:700;font-size:0.85rem;letter-spacing:0.14em;text-transform:uppercase;">Scroll to Animate</div>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Interactive 3D frame scrubbing</div>
+            </div>
+          </a>
+
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-label">
+              <span>Motion Timeline</span>
+              <span id="heroProgressPct">0%</span>
+            </div>
+            <div class="hero-progress-bar">
+              <div class="hero-progress-fill" id="heroProgressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL-WIDTH PRODUCT PHOTO BANNER (Eliminates any gap after hero) -->
+  <section class="fullwidth-banner-strip" aria-label="Sony Graph Product Photo">
+    <div>
+      <img src="assets/sony-front.webp" alt="Sony Graph Headphones Full-Width Studio View" />
+    </div>
+    <div>
+      <span class="eyebrow" style="color:#050507;border-color:rgba(5,5,7,0.25);background:rgba(5,5,7,0.06);">Acoustic Flagship</span>
+      <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.4rem,5vw,4.4rem);line-height:0.98;color:#050507;margin:14px 0;">
+        Engineered Silence. Pure Sony Graph.
+      </h2>
+      <p style="color:#334155;font-size:1.05rem;max-width:520px;margin-bottom:22px;">
+        45mm acoustic drivers, 3-mode Adaptive Noise Cancellation, 65-hour endurance, and 5 studio finishes starting at ₹2,999.
+      </p>
+      <a href="#showcase" class="btn" style="background:#050507;color:#ffffff;">Configure Colour &amp; Tier ↓</a>
+    </div>
+  </section>
+
+  <!-- FULL-WIDTH HEADPHONE SHOWCASE + COLOURS + 3 PRICE TIERS -->
+  <section class="fullwidth-showcase" id="showcase">
+    <div class="showcase-ambient-orb" id="showcaseAmbientOrb"></div>
+
+    <div class="container section-header">
+      <span class="eyebrow">Full-Width Studio Showcase</span>
+      <h2 class="section-title shiny-text">Crafted For Pure Silence.</h2>
+      <p class="section-desc">
+        Tap any studio finish to preview the chassis in real time, inspect every angle, and choose from three engineered performance tiers.
+      </p>
+    </div>
+
+    <div class="showcase-grid">
+      <!-- Left: Full-width Photo Stage -->
+      <div class="product-stage-card">
+        <span class="product-stage-badge" id="productStageBadge">Obsidian Graphite Edition</span>
+        <div class="product-hero-img-wrap">
+          <img
+            id="productHeroImg"
+            src="assets/sony-hero-angle.webp"
+            alt="Sony Graph Headphones"
+            class="product-hero-img color-graphite"
+          />
+        </div>
+
+        <div class="angle-thumbs" aria-label="Headphone Angles">
+          <button type="button" class="angle-thumb active" data-src="assets/sony-hero-angle.webp" title="3/4 Studio Angle">
+            <img src="assets/sony-hero-angle.webp" alt="3/4 angle" />
+          </button>
+          <button type="button" class="angle-thumb" data-src="assets/sony-front.webp" title="Front Profile">
+            <img src="assets/sony-front.webp" alt="Front view" />
+          </button>
+          <button type="button" class="angle-thumb" data-src="assets/sony-side.webp" title="Side Headband">
+            <img src="assets/sony-side.webp" alt="Side view" />
+          </button>
+          <button type="button" class="angle-thumb" data-src="assets/sony-controls.webp" title="Tactile Controls &amp; USB-C">
+            <img src="assets/sony-controls.webp" alt="Controls close-up" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Colour Selector & 3 Price Ranges -->
+      <div class="config-panel reveal">
+        <div>
+          <div class="config-block-title">1. Select Studio Finish (5 Colours)</div>
+          <div class="color-swatches">
+            <button type="button" class="swatch-btn active" data-colour="graphite">
+              <span class="swatch-dot" style="background:#2d3238;"></span>
+              <span>Obsidian</span>
+            </button>
+            <button type="button" class="swatch-btn" data-colour="cobalt">
+              <span class="swatch-dot" style="background:#1d4ed8;"></span>
+              <span>Cobalt</span>
+            </button>
+            <button type="button" class="swatch-btn" data-colour="champagne">
+              <span class="swatch-dot" style="background:#d4af37;"></span>
+              <span>Champagne</span>
+            </button>
+            <button type="button" class="swatch-btn" data-colour="crimson">
+              <span class="swatch-dot" style="background:#b91c1c;"></span>
+              <span>Crimson</span>
+            </button>
+            <button type="button" class="swatch-btn" data-colour="silver">
+              <span class="swatch-dot" style="background:#e2e8f0;"></span>
+              <span>Silver</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="config-block-title">2. Choose Performance Tier</div>
+          <div class="tier-cards">
+            <button type="button" class="tier-card" data-tier="lite">
+              <div class="tier-tag">Essential</div>
+              <div class="tier-name">Lite</div>
+              <div class="tier-price shiny-gold">₹2,999</div>
+            </button>
+            <button type="button" class="tier-card active" data-tier="studio">
+              <div class="tier-tag">Most Popular</div>
+              <div class="tier-name">Studio</div>
+              <div class="tier-price shiny-gold">₹4,999</div>
+            </button>
+            <button type="button" class="tier-card" data-tier="flagship">
+              <div class="tier-tag">Flagship</div>
+              <div class="tier-name">Pro</div>
+              <div class="tier-price shiny-gold">₹7,999</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="tier-specs-box">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+            <h3 id="activeTierName" class="shiny-text" style="font-size:1.7rem;">Sony Graph Studio</h3>
+            <span id="activeTierPrice" class="shiny-gold" style="font-size:1.6rem;font-weight:900;">₹4,999</span>
+          </div>
+          <p id="activeTierDesc" style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px;"></p>
+          <div class="specs-grid" id="specsGrid"></div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" id="addConfiguredToCartBtn" class="btn btn-primary" style="flex:1;">
+            Add to Cart
+          </button>
+          <a href="service.html#cartSection" class="btn btn-outline">
+            Proceed to Order →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING & ENQUIRY SECTION (Web3Forms + WhatsApp) -->
+  <section class="section" id="enquiry">
+    <div class="container">
+      <div class="enquiry-grid">
+        <div class="reveal">
+          <span class="eyebrow">Concierge &amp; Booking</span>
+          <h2 class="section-title shiny-text" style="text-align:left;margin-bottom:14px;">Reserve Your Pair.</h2>
+          <p style="color:var(--text-secondary);margin-bottom:26px;">
+            Have a question about Sony Graph tiers, bulk studio orders, or express delivery? Send an instant enquiry directly to <strong style="color:#fff;">klicksyte.in@gmail.com</strong> via Web3Forms, or message our product specialist on WhatsApp.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <a
+              href="https://wa.me/918860423347?text=how%20can%20i%20help%20you%20about%20this%20product"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-whatsapp"
+              style="width:fit-content;"
+            >
+              WhatsApp Concierge (+91 8860423347)
+            </a>
+            <div style="font-size:0.84rem;color:var(--text-muted);">
+              Pre-filled message: <em>"how can i help you about this product"</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card reveal">
+          <form id="homeEnquiryForm">
+            <input type="hidden" name="subject" value="New Sony Graph Booking / Enquiry" />
+            <input type="hidden" name="from_name" value="Sony Graph Website" />
+            <input type="hidden" name="replyto" value="klicksyte.in@gmail.com" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="enqName">Full Name</label>
+                <input class="form-input" id="enqName" name="name" type="text" placeholder="Aarav Sharma" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="enqPhone">Phone / WhatsApp</label>
+                <input class="form-input" id="enqPhone" name="phone" type="tel" placeholder="+91 98XXXXXXXX" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="enqEmail">Email Address</label>
+                <input class="form-input" id="enqEmail" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="enqTier">Interested Tier</label>
+                <select class="form-select" id="enqTier" name="tier">
+                  <option value="Sony Graph Lite (₹2,999)">Sony Graph Lite — ₹2,999</option>
+                  <option value="Sony Graph Studio (₹4,999)" selected>Sony Graph Studio — ₹4,999</option>
+                  <option value="Sony Graph Flagship Pro (₹7,999)">Sony Graph Flagship Pro — ₹7,999</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="enqMessage">Booking / Enquiry Notes</label>
+              <textarea class="form-textarea" id="enqMessage" name="message" rows="3" placeholder="Tell us your preferred colour, quantity, or delivery city..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Send Enquiry to klicksyte.in@gmail.com
+            </button>
+            <div class="form-status" id="enquiryStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="nav-brand-text shiny-text">SONY GRAPH</div>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">
+          Acoustic Architecture · klicksyte.in@gmail.com · +91 8860423347
+        </p>
+      </div>
+      <div style="display:flex;gap:20px;font-size:0.88rem;color:var(--text-secondary);">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="service.html">Service &amp; Cart</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Redirect -->
+  <a
+    href="https://wa.me/918860423347?text=how%20can%20i%20help%20you%20about%20this%20product"
+    target="_blank"
+    rel="noopener"
+    class="floating-wa"
+    aria-label="Chat on WhatsApp"
+  >
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
