@@ -419,7 +419,7 @@ button {
    ========================================================================== */
 .hero-scroll-track {
   position: relative;
-  height: 140vh;
+  height: 350vh;
   width: 100%;
   background: #0d0e12;
 }
