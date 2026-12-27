@@ -274,7 +274,7 @@ function initScrollVideoHero() {
     if (pctEl) pctEl.textContent = `${Math.round(progress * 100)}%`;
 
     if (video.duration && !Number.isNaN(video.duration)) {
-      targetTime = progress * video.duration * 0.9;
+      targetTime = Math.min(video.duration - 0.02, progress * video.duration);
     }
 
     // Subtle cinematic zoom & kinetic fade on hero title
@@ -289,8 +289,8 @@ function initScrollVideoHero() {
 
   function renderLoop() {
     if (video.duration && !Number.isNaN(video.duration)) {
-      currentTime += (targetTime - currentTime) * 0.14;
-      if (Math.abs(video.currentTime - currentTime) > 0.015) {
+      currentTime += (targetTime - currentTime) * 0.35;
+      if (Math.abs(video.currentTime - currentTime) > 0.008) {
         video.currentTime = currentTime;
       }
     }
