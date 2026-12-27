@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service &amp; Cart — SONY GRAPH Express Delivery</title>
+  <meta name="description" content="Sony Graph delivery locations, add to cart, pincode checker, and instant order dispatch to WhatsApp or Email." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,700&family=Libre+Bodoni:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-mark shiny-text">SG</div>
+      <span class="nav-brand-text shiny-text">SONY GRAPH</span>
+    </a>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About Product</a>
+      <a href="service.html" class="nav-link active">Service &amp; Cart</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="service.html#cartSection" class="cart-pill">
+        <span>Cart</span>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="shiny-text">Home</a>
+    <a href="about.html" class="shiny-text">About Product</a>
+    <a href="service.html" class="shiny-text">Service &amp; Cart</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container reveal">
+      <span class="eyebrow">Express Fulfillment &amp; Support</span>
+      <h1 class="section-title shiny-text" style="font-size:clamp(2.8rem,7vw,5.6rem);">Service &amp; Order Desk.</h1>
+      <p class="section-desc" style="max-width:680px;margin:0 auto;">
+        Track our regional acoustic dispatch hubs, review your cart, enter your delivery location &amp; pincode, and send your order directly to our phone or email.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Service + Cart Layout -->
+  <section class="section" style="padding-top:10px;" id="cartSection">
+    <div class="container service-layout">
+      <!-- Left: Fake Delivery Location Details & Quick Add -->
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div class="glass-card reveal">
+          <span class="eyebrow">Live Hub Network (Demo)</span>
+          <h2 class="shiny-text" style="font-size:2rem;margin:14px 0 8px;">Delivery Location Hubs</h2>
+          <p style="color:var(--text-secondary);font-size:0.92rem;">
+            Orders placed before 6:00 PM IST ship the same evening from the nearest Sony Graph acoustic warehouse.
+          </p>
+
+          <div class="hub-list">
+            <div class="hub-item">
+              <div>
+                <strong>Connaught Place Flagship Hub, New Delhi</strong>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Block B, Radial Road · Pincode 110001</div>
+              </div>
+              <span class="hub-badge">Same-Day</span>
+            </div>
+
+            <div class="hub-item">
+              <div>
+                <strong>Bandra Kurla Acoustic Vault, Mumbai</strong>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">G Block, BKC · Pincode 400051</div>
+              </div>
+              <span class="hub-badge">24h Express</span>
+            </div>
+
+            <div class="hub-item">
+              <div>
+                <strong>Koramangala Studio Center, Bengaluru</strong>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">80 Feet Road · Pincode 560034</div>
+              </div>
+              <span class="hub-badge">24h Express</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Add to Cart -->
+        <div class="glass-card reveal">
+          <h3 class="shiny-text" style="font-size:1.7rem;margin-bottom:12px;">Quick Add to Cart</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="hub-item">
+              <div>
+                <strong>Sony Graph Lite</strong>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Obsidian Graphite · ₹2,999</div>
+              </div>
+              <button type="button" class="btn btn-outline" style="padding:8px 16px;font-size:0.82rem;" onclick="addToCart('lite','graphite')">+ Add ₹2,999</button>
+            </div>
+            <div class="hub-item">
+              <div>
+                <strong>Sony Graph Studio</strong>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Midnight Cobalt · ₹4,999</div>
+              </div>
+              <button type="button" class="btn btn-outline" style="padding:8px 16px;font-size:0.82rem;" onclick="addToCart('studio','cobalt')">+ Add ₹4,999</button>
+            </div>
+            <div class="hub-item">
+              <div>
+                <strong>Sony Graph Flagship Pro</strong>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Champagne Titanium · ₹7,999</div>
+              </div>
+              <button type="button" class="btn btn-outline" style="padding:8px 16px;font-size:0.82rem;" onclick="addToCart('flagship','champagne')">+ Add ₹7,999</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Cart Summary + Location/Contact/Pincode Order Form -->
+      <div class="glass-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <h2 class="shiny-text" style="font-size:2.1rem;">Your Cart &amp; Order</h2>
+          <span id="cartGrandTotal" class="shiny-gold" style="font-size:1.6rem;font-weight:900;">₹0</span>
+        </div>
+
+        <div class="cart-items-list" id="cartItemsContainer"></div>
+
+        <hr style="border:none;border-top:1px solid var(--border-subtle);margin:20px 0;" />
+
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:14px;">Delivery Location, Contact &amp; Pincode</h3>
+        <form id="serviceOrderForm" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="orderName">Full Name *</label>
+              <input class="form-input" id="orderName" type="text" placeholder="Rohan Verma" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="orderPhone">Contact Number *</label>
+              <input class="form-input" id="orderPhone" type="tel" placeholder="+91 98XXXXXXXX" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="orderEmail">Email Address</label>
+              <input class="form-input" id="orderEmail" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="orderPincode">Delivery Pincode *</label>
+              <input class="form-input" id="orderPincode" type="text" maxlength="6" placeholder="110001" required />
+            </div>
+          </div>
+
+          <div id="pincodeEstimate" style="font-size:0.82rem;color:var(--text-secondary);margin:-8px 0 14px;">
+            Enter a valid 6-digit Indian pincode to check express hub dispatch.
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderLocation">Full Delivery Address / Location *</label>
+            <textarea class="form-textarea" id="orderLocation" rows="2" placeholder="House/Flat No., Street, Landmark, City, State" required></textarea>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+            <button type="button" id="sendOrderWhatsApp" class="btn btn-whatsapp" style="width:100%;">
+              Send Order Details to Phone (+91 8860423347)
+            </button>
+            <button type="button" id="sendOrderEmail" class="btn btn-primary" style="width:100%;">
+              Send Order Details to Email (klicksyte.in@gmail.com)
+            </button>
+          </div>
+
+          <div class="form-status" id="orderDispatchStatus"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="nav-brand-text shiny-text">SONY GRAPH</div>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">
+          Acoustic Architecture · klicksyte.in@gmail.com · +91 8860423347
+        </p>
+      </div>
+      <div style="display:flex;gap:20px;font-size:0.88rem;color:var(--text-secondary);">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="service.html">Service &amp; Cart</a>
+      </div>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/918860423347?text=how%20can%20i%20help%20you%20about%20this%20product"
+    target="_blank"
+    rel="noopener"
+    class="floating-wa"
+  >
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
